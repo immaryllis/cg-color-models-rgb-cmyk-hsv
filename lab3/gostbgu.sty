@@ -1,0 +1,75 @@
+\ProvidesPackage{gostbgu}[2024/05/20 GOST BGU formatting package]
+
+% 1. Шрифты и кодировки
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T2A]{fontenc}
+\RequirePackage[russian]{babel}
+
+% Подключаем Times New Roman. Если tempora не стоит, используем cyrtimes или ptmm
+\RequirePackage{tempora} 
+
+% 2. Геометрия страницы (Правило 1)
+\RequirePackage{geometry}
+\geometry{
+	left=30mm,
+	right=10mm,
+	top=20mm,
+	bottom=20mm
+}
+
+% 3. Абзацы
+\RequirePackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+
+% 4. Настройка заголовков (Правило 5 и 6)
+\RequirePackage{titlesec}
+% Настройка для Введения, Заключения, Списка литературы
+\titleformat{\section}[block]
+  {\clearpage\filcenter\large\bfseries\MakeUppercase} % С новой страницы, по центру, жирный, капс, на 2 пункта больше
+  {}
+  {0pt}
+  {}
+\titlespacing*{\section}{0pt}{0pt}{27pt} % Отступ 1.5-2 интервала после
+
+% Команда для Глав (ГЛАВА 1 и название)
+\newcommand{\gostchapter}[2]{
+    \clearpage
+    \begin{center}
+        \textbf{\large ГЛАВА #1} \\[18pt]
+        \textbf{\large \MakeUppercase{#2}}
+    \end{center}
+    \vspace{18pt}
+    \addcontentsline{toc}{section}{Глава #1}
+    \par
+}
+
+% Команда для Введения и Заключения (чтобы попадали в оглавление без номеров)
+\newcommand{\gostsection}[1]{
+    \section*{#1}
+    \addcontentsline{toc}{section}{#1}
+}
+
+% 5. Настройка Оглавления
+\RequirePackage{tocloft}
+\addto\captionsrussian{\renewcommand{\contentsname}{Оглавление}}
+
+% Делаем само слово ОГЛАВЛЕНИЕ жирным и по центру
+\makeatletter
+\renewcommand{\@cftmaketoctitle}{
+    \begin{center}
+        \textbf{\large ОГЛАВЛЕНИЕ}
+    \end{center}
+    \vspace{18pt}
+}
+\makeatother
+
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}} % Точки
+\renewcommand{\cftsecfont}{\normalfont} % Обычный шрифт для текста в оглавлении
+\renewcommand{\cftsecpagefont}{\normalfont} % Обычный шрифт для номеров страниц
+\setlength{\cftbeforesecskip}{0pt} 
+
+% 6. Список источников (Правило 12)
+\addto\captionsrussian{\renewcommand{\refname}{Список использованных источников}}
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.} % ГОСТ: 1. вместо [1]
+\makeatother

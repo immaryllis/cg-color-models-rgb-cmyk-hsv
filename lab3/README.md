@@ -16,7 +16,7 @@
 - `test-results.json` — 28 983 успешных утверждения в WebKit.
 - [Отчёт PDF](report.pdf), [LaTeX](report.tex), [исходное задание](https://edufpmi.bsu.by/pluginfile.php/106330/mod_resource/content/0/Лабораторная%20работа%203.pdf).
 
-Сборка отчёта: `tectonic report.tex` или два запуска `xelatex report.tex`.
+Сборка отчёта: `tectonic report.tex` или два запуска `xelatex report.tex`. Рядом с исходником должен лежать `gostbgu.sty` — пользовательский стиль БГУ; поля и оформление подключены через этот пакет.
 
 Бонусные задания (Кастла—Питвея и сглаженные линии) не включены; обязательная часть реализована полностью.
 
