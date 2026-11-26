@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Лабораторная работа №4. Отсечение отрезков методом средней точки и алгоритмом Кируса — Бека.">
+  <title>Отсечение отрезков · Лабораторная №4</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="clipping.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+ <main>
+  <header>
+   <h1>Отсечение отрезков</h1>
+   <p class="subtitle">Ходько Мария Дмитриевна · группа 3</p>
+  </header>
+  <div class="workspace">
+   <aside class="panel controls">
+    <h2>Исходные данные</h2>
+    <label for="mode">Окно и алгоритм</label>
+    <select id="mode"><option value="rectangle">Прямоугольник · средняя точка</option><option value="polygon">Многоугольник · Кирус — Бек</option></select>
+    <div id="rectangleFields">
+     <label for="rectangle">Прямоугольник</label>
+     <input id="rectangle" placeholder="Xmin Ymin Xmax Ymax" autocomplete="off">
+     <label class="upload">Загрузить TXT из задания <input id="file" type="file" accept=".txt,text/plain"></label>
+     <p class="hint">В файле: число отрезков, четыре координаты каждого, затем границы окна.</p>
+    </div>
+    <div id="polygonFields" hidden>
+     <label for="polygon">Вершины многоугольника</label>
+     <textarea id="polygon" rows="5" placeholder="x y"></textarea>
+     <p class="hint">По одной вершине на строку, в порядке обхода контура.</p>
+    </div>
+    <label for="segments">Отрезки</label>
+    <textarea id="segments" rows="6" placeholder="x₁ y₁ x₂ y₂"></textarea>
+    <p class="hint">Один отрезок на строку. Дроби вводятся через точку.</p>
+    <div class="buttons"><button class="primary" id="run">Выполнить отсечение</button><button id="example">Загрузить пример</button></div>
+    <p id="status" role="status" aria-live="polite"></p>
+   </aside>
+   <section class="panel drawing" aria-labelledby="graphTitle">
+    <div class="toolbar"><h2 id="graphTitle">Координатная плоскость</h2><div class="buttons"><button id="smaller" aria-label="Уменьшить масштаб">−</button><button id="larger" aria-label="Увеличить масштаб">+</button><button id="fit">По размеру</button></div></div>
+    <div class="legend"><span><i class="window"></i>Окно</span><span><i class="original"></i>Исходные отрезки</span><span><i class="visible"></i>Видимые части</span></div>
+    <svg id="plot" viewBox="0 0 870 480" role="img" aria-label="Оси X и Y, сетка, отсекающее окно и отрезки"></svg>
+    <p class="hint legend-note">Колесо мыши меняет масштаб, перетаскивание сдвигает плоскость.</p>
+   </section>
+  </div>
+  <section class="panel results">
+   <h2>Результаты отсечения</h2>
+   <p id="summary">Введи данные или загрузи пример.</p>
+   <div id="resultTables" hidden>
+    <div class="scroll"><table><thead><tr><th>№</th><th>Исходный отрезок</th><th>Результат</th><th>Видимая часть</th></tr></thead><tbody id="results"></tbody></table></div>
+    <h3 id="traceTitle">Ход алгоритма</h3>
+    <p id="traceHint" class="hint"></p>
+    <div class="scroll trace"><table><thead id="traceHead"></thead><tbody id="traceBody"></tbody></table></div>
+   </div>
+  </section>
+ </main>
+</body>
+</html>

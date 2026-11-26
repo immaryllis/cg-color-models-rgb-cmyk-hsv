@@ -11,6 +11,7 @@
 | №1 | Цветовые модели RGB, CMYK и HSV; чётный вариант | [lab1/index.html](lab1/index.html) | [README](lab1/README.md) | [PDF](lab1/report.pdf) · [LaTeX](lab1/report.tex) |
 | №2 | Локальные пороги и сглаживание; вариант 12 | [lab2/index.html](lab2/index.html) | [README](lab2/README.md) | [PDF](lab2/report.pdf) · [LaTeX](lab2/report.tex) |
 | №3 | Базовые растровые алгоритмы | [Онлайн](https://immaryllis.github.io/cg-color-models-rgb-cmyk-hsv/lab3/) | [README](lab3/README.md) | [PDF](lab3/report.pdf) · [LaTeX](lab3/report.tex) |
+| №4 | Отсечение отрезков, вариант 12 | [Онлайн](https://immaryllis.github.io/cg-color-models-rgb-cmyk-hsv/lab4/dist/) | [README](lab4/README.md) | [PDF](lab4/report.pdf) · [LaTeX](lab4/report.tex) |
 
 ## Запуск
 
